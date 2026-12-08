@@ -11,9 +11,9 @@ Principal verification is a checkout step of its own, between the agent's author
 ## Capability rows (fields as in #5)
 
 **C1. Accountable principal, without identification.** Checkout, before payment.
-The merchant verifies, at a stated assurance level, that an accountable party stands behind the agent.
-Signals: the assurance level; the issuer; the credential's status at the check.
-Open: a shared scale for comparing assurance levels across issuers (ISO/IEC 29115 and the eIDAS levels are candidates).
+The merchant verifies, at a stated assurance level, that an accountable party stands behind the agent. Where the goods call for it, the request names the rule, which the goods and the place of delivery set, and the jurisdiction it comes from; the proof answers that rule rather than disclosing a birth date or an identity, and a proof of one rule does not answer another (Sean McDermott, #13).
+Signals: the assurance level; the issuer; the credential's status at the check; where a rule applies, the rule (a minimum age and how it is counted, or a fixed birth-date cutoff), its jurisdiction and provision, the date of the check, and the proof's answer to that rule.
+Open: a shared scale for comparing assurance levels across issuers (ISO/IEC 29115 and the eIDAS levels are candidates); one way of writing the rule, so a request can name it and a proof can say which rule it answers.
 
 **C2. Bound to one request.** Checkout.
 The evidence is fresh, short-lived and tied to this merchant, this request and the policy the merchant asked for, so it cannot be replayed elsewhere or later. It is never a bearer token.
@@ -27,8 +27,10 @@ Each way of revoking has a stated bound. The withdrawal takes effect at the end 
 Open: where an issuer publishes its bounds, so that merchants can read them before relying on them.
 
 **C5. The merchant's record of the check (Francesco Marinoni Moretto).** Checkout, used after purchase.
-One record per decision, accepted or refused: what the check was bound to, the outcome and the rule that decided it, the time, and the status evidence it rested on with its age. The age shows on which side of the revocation bound the order fell. Nothing in it identifies the principal.
+One record per decision, accepted or refused: what the check was bound to, with the rule the request named where there is one (C1), the outcome and the rule that decided it, the time, and the status evidence it rested on with its age. The age shows on which side of the revocation bound the order fell. Nothing in it identifies the principal.
 Kept at least as long as the order can still be disputed; the exact period is left to each merchant's own obligations.
+Which party keeps which record (Sean McDermott, #13): the merchant keeps this one; the party that verified the person keeps the identification file. How long each is kept is left to the provisions that bind that party, and restricted goods add provisions of their own for the seller.
+Open: the periods for each record, from the members who keep it.
 
 **C6. The agent's record of the destination check (Inès Bedar).** Before payment, buyer side.
 Same shape, kept by the agent's operator: the destination as named (payment address, site origin), the attestation cited and its status at that moment, the time. An attestation can show that an accountable party stands behind this destination and that the attestation stands at that moment; the record claims no more. With no attestation to cite, it cannot claim an accountable party.
