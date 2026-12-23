@@ -31,10 +31,10 @@ A reschedule restates F. A withdrawal before F releases the sale. A no-show fee 
 
 ## 4. A worked example, run against the published schemas
 
-A kitchen fitter in Berlin is booked online on Fri 18 Dec 2026 for Mon 11 Jan 2027, 08:00 to 12:00. There's a 20% deposit at booking and the balance after the job, and the buyer has 48 hours after the window to contest a no-show. One script (https://gist.github.com/saschawitaseck/527faad96ba1dd1677a936acd21b0a6b, offline, pinned commits) gives:
+A kitchen fitter in the EU is booked online on Fri 18 Dec 2026 for Mon 11 Jan 2027, 08:00 to 12:00. There's a 20% deposit at booking and the balance after the job, and the buyer has 48 hours after the window to contest a no-show. One script (https://gist.github.com/saschawitaseck/527faad96ba1dd1677a936acd21b0a6b, offline, pinned commits) gives:
 
 - **The withdrawal period ends at the end of Mon 4 Jan, not Fri 1 Jan.** 14 days from 18 Dec lands on New Year's Day. Under Reg. 1182/71 Art. 3(4) the period then runs to the end of the next working day. A field that holds "14 days", like AP2's `refund_period=14`, validates, and read from the booking date it gives Fri 1 Jan, three days early.
-- **F = Wed 13 Jan 2027, 12:00 Berlin.** If the job moves two weeks, F moves to Wed 27 Jan.
+- **F = Wed 13 Jan 2027, 12:00 local time.** If the job moves two weeks, F moves to Wed 27 Jan.
 - **UCP:** the deposit-plus-balance term validates against `payment_term.json`. Adding `withdrawal_deadline` and `final_not_before` also validates, but only because the schema is open. None of the 330 distinct property names in UCP's schemas is either one.
 - **ACP:** a one-time allowance for the full price that expires at F validates. An allowance for two charges does not (`'deposit_and_balance' is not one of ['one_time']`), and neither does a second amount field (`additionalProperties: false`).
 - **USP:** `usp_check vectors` passes on the pinned commit, deposits included. The spec has no finality field.
