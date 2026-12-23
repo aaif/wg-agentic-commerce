@@ -1,6 +1,6 @@
 # Agentic Commerce Capability Map: Principal Verification at Checkout, and the Record of the Check (Proposed Input)
 
-**Status:** Input for the Capability Map and the Gap Analysis, revised 18 November 2026 after the discussion on the list. It is not part of either deliverable until the chairs integrate it, and it names no implementation.
+**Status:** Input for the Capability Map and the Gap Analysis, revised 23 December 2026 after the discussion on the list and in this pull request. It is not part of either deliverable until the chairs integrate it, and it names no implementation.
 
 **Author:** Marc Molas.
 
@@ -20,21 +20,22 @@ The evidence is fresh, short-lived and tied to this merchant, this request and t
 
 **C3. Scope and spending limit.** Checkout.
 The purchase falls inside the scope and the per-purchase limit the principal set.
-Open: a limit that adds up across merchants cannot be enforced by any single merchant; who keeps that total, and how a merchant relies on it.
+Open: a limit that adds up across merchants cannot be enforced by any single merchant. It needs either a budget owner in the path of each purchase, which has to be reachable and sees the purchases, or a total split in advance into allowances that each merchant checks alone, where an unused share cannot serve another merchant. Which of the two, and how a merchant relies on it, is open.
 
 **C4. Revocation with a declared bound.** Checkout and every later check.
 Each way of revoking has a stated bound. The withdrawal takes effect at the end of that bound, not when it is triggered: until then the principal answers for what the agent does, and from then on every conforming check refuses. Revocation acts forward only and does not undo an order accepted before it.
 Open: where an issuer publishes its bounds, so that merchants can read them before relying on them.
 
 **C5. The merchant's record of the check (Francesco Marinoni Moretto).** Checkout, used after purchase.
-One record per decision, accepted or refused: what the check was bound to, with the rule the request named where there is one (C1), the outcome and the rule that decided it, the time, and the status evidence it rested on with its age. The age shows on which side of the revocation bound the order fell. Nothing in it identifies the principal.
+One record per decision, accepted or refused: what the check was bound to, with the rule the request named where there is one (C1), the outcome and the rule that decided it, the time, and the status evidence it rested on with its age. Where the times of the status change and of the acceptance do not show which came first, and no ordering record exists, the record says that this is not known. Where it is known, the age shows on which side of the revocation bound the order fell. Nothing in it identifies the principal.
 Kept at least as long as the order can still be disputed; the exact period is left to each merchant's own obligations.
 Which party keeps which record (Sean McDermott, #13): the merchant keeps this one; the party that verified the person keeps the identification file. How long each is kept is left to the provisions that bind that party, and restricted goods add provisions of their own for the seller.
 Open: the periods for each record, from the members who keep it.
 
 **C6. The agent's record of the destination check (Inès Bedar).** Before payment, buyer side.
 Same shape, kept by the agent's operator: the destination as named (payment address, site origin), the attestation cited and its status at that moment, the time. An attestation can show that an accountable party stands behind this destination and that the attestation stands at that moment; the record claims no more. With no attestation to cite, it cannot claim an accountable party.
-Open: who keeps it when the agent's operator and the buyer are different parties.
+Where the operator and the buyer are different parties, the operator keeps and signs the record and gives the buyer a digest of it before the payment. The digest shows later that the record was not changed. It does not show that the check happened as recorded.
+Open: who may ask the operator for the record.
 
 ## One rule for both records
 
