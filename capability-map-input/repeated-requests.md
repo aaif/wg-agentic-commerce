@@ -22,6 +22,10 @@ Flags: ● covered by a named field or section, ◐ partly (named below), ○ no
 
 What the unresolved entry behind R4 should carry was worked out on #16 with fed8eb-arch and minia2auk: the key, the checkout or attempt it belongs to, a digest of the terms as they stood when the attempt was made, whether the state was observed or only inferred, when it was observed, how far back the answering side remembers and, kept apart from the outcome, whether the agent's authority still stood.
 
+On #17 fed8eb-arch added two more: who has to settle the open entry and by when, and, once nothing is left that the agent may read, that the open question was handed to the buyer and arrived there. The deadline names a duty. When it passes, the outcome is as unknown as before, and nobody is allowed to send again because of it.
+
+A person's own confirmation is one more moment, and it is kept apart too. It says when somebody looked, not when the payment settled, and a confirmation that has not come yet leaves nothing open. fed8eb-arch brought this from a live payment on #17, where the person had gone to sleep.
+
 ## 3. The one rule under the rows
 
 Sending again is safe only if four things hold at the same time:
@@ -33,9 +37,11 @@ Sending again is safe only if four things hold at the same time:
 
 If one of the first three is missing, the agent has to ask first (R4) and must not send. If the fourth is missing, the agent may ask but must not send at all. The key protects against buying twice, not against buying after a withdrawal: if the first request never arrived, the repeat is the first purchase. The fourth condition comes from lumirosh on #17.
 
-**The store has an order to keep too.** When a repeat arrives after a withdrawal, the store looks up the key before it looks at the authority. A key it knows gets the first answer again, because that buys nothing. A key it does not know is a new purchase and is refused. The other way round, the store answers "authority withdrawn" for an order it has already accepted, and the agent reads that as "not bought".
+**The store has an order to keep too.** When a repeat arrives after a withdrawal, the store looks up the key before it looks at the authority. A key it knows gets the first answer again, because that buys nothing. (The caller must still be allowed to read that answer; a key alone is no right to it, as fed8eb-arch noted on #17.) A key it does not know is a new purchase and is refused. The other way round, the store answers "authority withdrawn" for an order it has already accepted, and the agent reads that as "not bought".
 
 **Asking is not possible everywhere.** UCP has Get Checkout and ACP can read the session again. In the pinned texts of AP2 and of MPP core we found no read for a lost answer, and in x402 the way to it is to send the same payment again (R4). As far as those texts go, an agent whose authority was withdrawn cannot find out by itself there.
+
+**So the open question goes back to the buyer.** A withdrawal stops the next purchase. It does not tell the buyer that the last one is still unanswered. If an attempt has no answer when a withdrawal takes effect, the agent reports it to the buyer, with the details an unresolved entry carries (R4), and the buyer can take it up with the store directly. This comes from lumirosh on #17 too.
 
 So for the map, this section adds one question to every checkout: **can the agent know, before it sends again, that this will not buy twice?** None of the five protocols lets it know that today, because none of them lets a store say how long it remembers.
 
