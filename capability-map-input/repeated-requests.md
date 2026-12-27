@@ -20,11 +20,22 @@ Flags: ● covered by a named field or section, ◐ partly (named below), ○ no
 | R4 | **Outcome unknown.** The request went out, no answer came back, and the agent has to find out before it does anything that could have a second effect | ◐ for Complete Checkout, an order of steps: ask Get Checkout first, then send the identical request with the same key, never with a new one ([lost answer][u-lost]) | ◐ the session can be read again ([§2][a-get]), but no text says to do that first. After a 5xx the same key runs again ([§6.5][a-5xx]) | ◐ fails closed: no further mandate until a receipt has rejected the last one ([spec][p-one]). No way to ask again for a receipt that got lost | ◐ a name for it, `settlement_pending`, with the transaction to look up ([v2 §9][x-pending]). That is an answer that did arrive. For a lost one, sending again under the same payment identifier is what a scheme text points to ([batch settlement][x-lost]); see also §5 | ◐ says that a `403` leaves the payment open ([core][m-403]). A used challenge is answered with `402`, a fresh challenge and `invalid-challenge` ([status codes][m-status]); an agent that reads only the status sees a new bill |
 | R5 | **A refusal that can be shown later.** The side that refuses leaves something the agent can hand to a third party | ◐ signing an error response is optional ([signatures][u-sign]) | ○ | ● a signed receipt for a rejection too, with the hash of what was rejected and an error code ([receipt][p-receipt]) | ○ the signed receipt exists only for success ([offer and receipt][x-rec]) | ○ no receipt on an error ([core][m-rec]) |
 
-What the unresolved entry behind R4 should carry was worked out on #16 with fed8eb-arch and minia2auk: the key, the checkout or attempt it belongs to, a digest of the terms as they stood when the attempt was made, whether the state was observed or only inferred, when it was observed, and how far back the answering side remembers.
+What the unresolved entry behind R4 should carry was worked out on #16 with fed8eb-arch and minia2auk: the key, the checkout or attempt it belongs to, a digest of the terms as they stood when the attempt was made, whether the state was observed or only inferred, when it was observed, how far back the answering side remembers and, kept apart from the outcome, whether the agent's authority still stood.
 
 ## 3. The one rule under the rows
 
-Sending again is safe only if three things hold at the same time: the other side will read it as the same request (R2), it still remembers the first one (R3), and the agent can tell the possible answers apart (R1). If one of the three is missing, the agent has to ask first (R4) and must not send.
+Sending again is safe only if four things hold at the same time:
+
+1. the other side will read it as the same request (R2);
+2. it still remembers the first one (R3);
+3. the agent can tell the possible answers apart (R1);
+4. the agent's authority still stands at the moment it sends again. A withdrawal counts from the end of its declared bound (C4 in #12).
+
+If one of the first three is missing, the agent has to ask first (R4) and must not send. If the fourth is missing, the agent may ask but must not send at all. The key protects against buying twice, not against buying after a withdrawal: if the first request never arrived, the repeat is the first purchase. The fourth condition comes from lumirosh on #17.
+
+**The store has an order to keep too.** When a repeat arrives after a withdrawal, the store looks up the key before it looks at the authority. A key it knows gets the first answer again, because that buys nothing. A key it does not know is a new purchase and is refused. The other way round, the store answers "authority withdrawn" for an order it has already accepted, and the agent reads that as "not bought".
+
+**Asking is not possible everywhere.** UCP has Get Checkout and ACP can read the session again. In the pinned texts of AP2 and of MPP core we found no read for a lost answer, and in x402 the way to it is to send the same payment again (R4). As far as those texts go, an agent whose authority was withdrawn cannot find out by itself there.
 
 So for the map, this section adds one question to every checkout: **can the agent know, before it sends again, that this will not buy twice?** None of the five protocols lets it know that today, because none of them lets a store say how long it remembers.
 
@@ -38,6 +49,7 @@ An agent completes a checkout. The answer is lost. It sends again. This is what 
 | the same JSON, its members in another order | the first answer | `409`, because the digest differs |
 | the same call over MCP | the first answer, if the first call carried a key (it is optional there) | `409`, because the request id has changed and the id is part of the body |
 | the same key while the first is still running | `409`, wait | not stated |
+| the same key after the buyer has withdrawn the agent's authority | the first answer if the store knows the key, a purchase if it does not. The text does not mention the authority here | the same, and the text does not mention the authority here either |
 | the same key after 25 hours, at a store that keeps the minimum | a new request, with no error. The text says what a completed session does with a cancel ([`405`][a-can]), but not with a second complete | not stated |
 
 **One status, three meanings.** A `409` for a repeated request means:
