@@ -43,6 +43,10 @@ If one of the first three is missing, the agent has to ask first (R4) and must n
 
 **So the open question goes back to the buyer.** A withdrawal stops the next purchase. It does not tell the buyer that the last one is still unanswered. If an attempt has no answer when a withdrawal takes effect, the agent reports it to the buyer, with the details an unresolved entry carries (R4), and the buyer can take it up with the store directly. The agent may go on asking in the meantime, and tells the buyer when the answer is there. This comes from lumirosh on #17 too.
 
+**"No order" is not final by itself.** A request that timed out may still be waiting in line at the store when the store says that it has no order. If the agent then tells the buyer that nothing was bought, or orders again under a new key, the first request can be accepted after that. A "no" is final when the store has canceled the key and will refuse the request once it arrives, or when the request named its own end, the store keeps to it, and it says "none" later than that end, both by the store's own clock. Until then the same key is the only safe one, and the order is open.
+
+So after a withdrawal a cancel is a better question than a read, because its answer is final either way. UCP and ACP have one ([UCP][u-cancel], [ACP][a-can]). For a lost answer, UCP names the read and the identical request, not the cancel. While a completion is in progress it allows the cancel only when no fallback and no handoff can go on ([UCP][u-race]), and a withdrawal is not mentioned there. ACP answers a cancel with `405` both when the session was completed and when it was canceled before, so there the agent reads the session to learn which of the two it was.
+
 So for the map, this section adds one question to every checkout: **can the agent know, before it sends again, that this will not buy twice?** None of the five protocols lets it know that today, because none of them lets a store say how long it remembers.
 
 ## 4. A worked example, one order sent twice
@@ -103,6 +107,8 @@ Every link in the tables opens the cited lines at the pinned commit.
 [u-match]: https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/signatures.md?plain=1#L853-L864
 [u-err]: https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/overview/index.md?plain=1#L1156-L1165
 [u-lost]: https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L1122-L1128
+[u-cancel]: https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L1142-L1148
+[u-race]: https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/shopping/checkout/index.md?plain=1#L467-L479
 [u-sign]: https://github.com/Universal-Commerce-Protocol/ucp/blob/7358f35d075dcd28e4a4898d528c2897965160bf/docs/specification/signatures.md?plain=1#L886-L895
 [u-testid]: https://github.com/Universal-Commerce-Protocol/conformance/blob/c30531e47498c2c2ffc34b084e659d80e102add0/shopping/mcp.py#L124-L127
 [u-test]: https://github.com/Universal-Commerce-Protocol/conformance/blob/c30531e47498c2c2ffc34b084e659d80e102add0/shopping/checkout/mcp_test.py#L376-L400
