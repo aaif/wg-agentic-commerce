@@ -41,7 +41,7 @@ If one of the first three is missing, the agent has to ask first (R4) and must n
 
 **Asking is not possible everywhere.** UCP has Get Checkout and ACP can read the session again. In the pinned texts of AP2 and of MPP core we found no read for a lost answer, and in x402 the way to it is to send the same payment again (R4). As far as those texts go, an agent whose authority was withdrawn cannot find out by itself there.
 
-**So the open question goes back to the buyer.** A withdrawal stops the next purchase. It does not tell the buyer that the last one is still unanswered. If an attempt has no answer when a withdrawal takes effect, the agent reports it to the buyer, with the details an unresolved entry carries (R4), and the buyer can take it up with the store directly. This comes from lumirosh on #17 too.
+**So the open question goes back to the buyer.** A withdrawal stops the next purchase. It does not tell the buyer that the last one is still unanswered. If an attempt has no answer when a withdrawal takes effect, the agent reports it to the buyer, with the details an unresolved entry carries (R4), and the buyer can take it up with the store directly. The agent may go on asking in the meantime, and tells the buyer when the answer is there. This comes from lumirosh on #17 too.
 
 So for the map, this section adds one question to every checkout: **can the agent know, before it sends again, that this will not buy twice?** None of the five protocols lets it know that today, because none of them lets a store say how long it remembers.
 
