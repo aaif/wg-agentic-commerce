@@ -14,12 +14,20 @@ Flags: ● covered by a named field or section, ◐ partly (named below), ○ no
 
 | Row | Capability | UCP | ACP | AP2 | USP |
 |---|---|---|---|---|---|
-| S1 | **Hold.** A slot is reserved for a stated time before payment, and is released or converted | ◐ lodging only: a "temporary soft hold" MAY last until the session's `expires_at` | ○ | ○ (`cart_expiry` bounds the signed cart, not a reserved slot) | ● §4.2 Hold, §4.2.1 Hold Conversion; vectors 101, 102 |
+| S1 | **Hold.** A slot is reserved for a stated time before payment, and is released or converted (exclusive-hold properties below) | ◐ lodging only: a "temporary soft hold" MAY last until the session's `expires_at` | ○ | ○ (`cart_expiry` bounds the signed cart, not a reserved slot) | ● §4.2 Hold, §4.2.1 Hold Conversion; vectors 101, 102 |
 | S2 | **Deposit now, balance later.** Two charges at two times under one sale | ● payment terms: `schedules[]` with `due_at` ("Deposit + balance at check-in") | ○ the delegated allowance is `reason: one_time` only, and multi-use tokens are out of scope (rfc.delegate_payment) | ○ | ● §8.5.7; vectors 106, 107 |
 | S3 | **Withdrawal or cooling-off as an instant.** The deadline the buyer can still cancel by, computed under the law of the contract | ◐ a withdrawal rule can be sent as a `policy` (open type), with no deadline field | ○ | ◐ `refund_period` is a number of days from an unstated start, not an instant | ◐ the waiver for an early start is a booking question (`bq-flow-withdrawal-waiver-acknowledgement`); no deadline field |
 | S4 | **Reschedule.** The time moves and the sale stays the same sale | ○ | ○ | ○ | ● §5.3.6 Reschedule Booking |
 | S5 | **No-show and late-cancellation terms.** A fee or forfeit, the grace period, and who records attendance | ◐ lodging: `refundability` class and a cancellation policy; no fee or no-show state | ○ (order states are goods-shaped: `shipped`, then `completed`, which "means all items have been delivered/received") | ○ | ● `no_show` policy (`fee`, `fee_percentage`, `grace_period`), `no_show` state |
 | S6 | **Earliest finality.** The instant after which nothing about the sale can change, so money can settle for good | ○ | ○ | ○ | ○ |
+
+### S1: exclusive hold
+
+The S1 flags above cover only the hold itself. The properties below are not scored. They come from the discussion in [#15](https://github.com/aaif/wg-agentic-commerce/issues/15) and say what has to hold when an agent retries or the system that grants holds fails over.
+
+- **Exclusive hold.** One `operation_id` creates at most one hold, which ends as `committed`, `released` or `expired`. A missing or failed response is `unknown` on the caller's side, never a state in the grantor's log; the caller looks up the `operation_id` before sending a new one. A request may carry a "do not grant after" time. The grantor states how long it keeps finished `operation_id`s, and that period covers at least the request deadline plus its processing allowance, so a finished operation's record is not purged while a retry of it could still be granted. A retry after expiry returns `expired`.
+- **Empty lookup.** No record does not prove that no hold will follow while the first request may still be in flight. The caller stays at `unknown`, may retry with the same `operation_id`, and should not send a new one until the first is resolved or its deadline has passed.
+- **Evidence of allocation.** A record (`resource_id`, `operation_id`, `state_before`, `state_after`, `epoch`, `position`, `expires_at`) exists for every grant, including one whose response was lost, and is the answer to the lookup. Evidence is monotonic: once a caller has verified a hold or a commit, a later failed lookup does not downgrade it to `unknown`. A signed record shows what the grantor attested; exclusivity is checkable only against the complete ordered log.
 
 ## 3. The one rule under the rows
 
