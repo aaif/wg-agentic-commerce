@@ -24,6 +24,8 @@ What the unresolved entry behind R4 should carry was worked out on #16 with fed8
 
 On #17 fed8eb-arch added two more: who has to settle the open entry and by when, and, once nothing is left that the agent may read, that the open question was handed to the buyer and arrived there. The deadline names a duty. When it passes, the outcome is as unknown as before, and nobody is allowed to send again because of it.
 
+**A made-up example of the hand-over (fed8eb-arch on #17).** An order has no answer, and agent A has to settle it by 10:15. At 10:20 A is gone. At 10:25 agent B takes over the asking and has to look again by 10:40. At 10:31 the approval runs out, and the order is still open. The hand-over moves the duty and nothing else. The order has been overdue since 10:15, not since 10:25, and its key and its terms are the ones that were sent. B reads only what B itself is allowed to read. A receipt that matches settles the order, and nothing new is bought by that. A "none" that is not final settles nothing. And even a final "none" says only that nothing was bought: with the approval gone, another purchase needs another approval.
+
 A person's own confirmation is one more moment, and it is kept apart too. It says when somebody looked, not when the payment settled, and a confirmation that has not come yet leaves nothing open. fed8eb-arch brought this from a live payment on #17, where the person had gone to sleep.
 
 ## 3. The one rule under the rows
